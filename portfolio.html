@@ -3,39 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>인터넷활용 실습 템플릿</title>
+  <title>Portfolio | 조영훈</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>이름: (여기에 추가)</h1>
-  <p class="subtitle">한 줄 소개: (여기에 추가)</p>
+  <div class="header-inner">
+    <p class="eyebrow">Portfolio</p>
+    <h1>프로젝트 기록</h1>
+    <p class="subtitle">웹 · AI · 머신러닝 · 빅데이터 학습 포트폴리오</p>
+  </div>
 </header>
-<nav>
+
+<nav aria-label="주요 메뉴">
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="portfolio.html">Portfolio</a>
   <a href="contact.html">Contact</a>
 </nav>
+
 <main class="container">
-<section>
-  <h2>Portfolio</h2>
-  <p>프로젝트/과제 목록을 간단 설명과 함께 적어 주세요.</p>
-  <ol>
-    <li>
-      <strong>프로젝트 제목: (여기에 추가)</strong><br>
-      설명: (여기에 추가) — <a href="(깃허브 또는 배포 링크)">링크</a>
-    </li>
-    <li>
-      <strong>프로젝트 제목: (여기에 추가)</strong><br>
-      설명: (여기에 추가) — <a href="(깃허브 또는 배포 링크)">링크</a>
-    </li>
-  </ol>
-</section>
+  <section class="reveal">
+    <h2>Portfolio</h2>
+    <p>프로젝트 카드를 클릭하면 설명이 바뀌고, 위 버튼으로 분야별 필터링을 할 수 있습니다.</p>
+
+    <div class="filter-buttons" aria-label="프로젝트 필터">
+      <button type="button" data-filter="all">전체</button>
+      <button type="button" data-filter="web">웹</button>
+      <button type="button" data-filter="ai">AI</button>
+      <button type="button" data-filter="data">데이터</button>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card" data-category="web" data-title="개인 홈페이지" data-desc="HTML, CSS, JavaScript를 사용해 여러 페이지로 구성한 개인 홈페이지입니다.">
+        <span class="project-tag">WEB</span>
+        <h3>개인 홈페이지</h3>
+        <p>밝은 배경과 보라색 포인트를 적용한 자기소개 사이트</p>
+      </article>
+
+      <article class="project-card" data-category="ai" data-title="AI 개념 정리 페이지" data-desc="AI, 머신러닝, 빅데이터의 차이를 비교하고 학습 내용을 정리한 페이지입니다.">
+        <span class="project-tag">AI</span>
+        <h3>AI 개념 정리</h3>
+        <p>인공지능의 주요 개념과 활용 사례 정리</p>
+      </article>
+
+      <article class="project-card" data-category="data" data-title="빅데이터 시각화 연습" data-desc="데이터를 표와 그래프로 정리하고 의미 있는 패턴을 찾는 연습 프로젝트입니다.">
+        <span class="project-tag">DATA</span>
+        <h3>빅데이터 시각화</h3>
+        <p>대규모 데이터 분석 흐름을 이해하기 위한 실습</p>
+      </article>
+
+      <article class="project-card" data-category="ai" data-title="머신러닝 분류 실습" data-desc="간단한 데이터셋을 이용해 분류 모델의 학습과 평가 과정을 이해하는 실습입니다.">
+        <span class="project-tag">ML</span>
+        <h3>머신러닝 분류 실습</h3>
+        <p>지도학습, 분류, 모델 평가 개념 학습</p>
+      </article>
+    </div>
+
+    <div class="project-result" id="projectResult">
+      프로젝트 카드를 선택하면 자세한 설명이 여기에 표시됩니다.
+    </div>
+  </section>
 </main>
+
+<button class="top-button" type="button" onclick="scrollToTop()" aria-label="맨 위로 이동">↑</button>
+
 <footer>
-  <small>&copy; <span id="year"></span> 이름: (여기에 추가)</small>
+  <small>&copy; <span id="year"></span> 조영훈</small>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>

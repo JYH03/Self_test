@@ -3,41 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>인터넷활용 실습 템플릿</title>
+  <title>Contact | 조영훈</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>이름: (여기에 추가)</h1>
-  <p class="subtitle">한 줄 소개: (여기에 추가)</p>
+  <div class="header-inner">
+    <p class="eyebrow">Contact</p>
+    <h1>연락처</h1>
+    <p class="subtitle">조영훈 · 컴퓨터정보공학부 · 2022202078</p>
+  </div>
 </header>
-<nav>
+
+<nav aria-label="주요 메뉴">
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="portfolio.html">Portfolio</a>
   <a href="contact.html">Contact</a>
 </nav>
+
 <main class="container">
-<section>
-  <h2>Contact</h2>
-  <ul>
-    <li>이메일: (여기에 추가)</li>
-    <li>GitHub: (여기에 추가)</li>
-    <li>기타 링크(블로그/노션 등): (여기에 추가)</li>
-  </ul>
-  <!-- 아래는 정말 기본 예시 폼입니다. JS 없이도 동작하지 않아도 되며, 형태만 제공합니다. -->
-  <form class="contact-form" onsubmit="return false;">
-    <label>이름</label>
-    <input type="text" placeholder="이름을 입력하세요">
-    <label>메시지</label>
-    <textarea rows="4" placeholder="메시지를 입력하세요"></textarea>
-    <button type="submit">보내기 (동작X, 형태만)</button>
-  </form>
-</section>
+  <section class="reveal">
+    <h2>Contact</h2>
+    <ul class="clean-list">
+      <li><strong>이름:</strong> 조영훈</li>
+      <li><strong>학번:</strong> 2022202078</li>
+      <li><strong>학과:</strong> 컴퓨터정보공학부</li>
+      <li><strong>관심 분야:</strong> AI, 머신러닝, 빅데이터, 웹 개발</li>
+    </ul>
+  </section>
+
+  <section class="reveal">
+    <h2>문의하기</h2>
+    <p class="muted">입력값 검증, 글자 수 표시, 전송 완료 메시지를 JavaScript로 구현했습니다.</p>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      <label for="name">이름</label>
+      <input type="text" id="name" placeholder="이름을 입력하세요">
+
+      <label for="email">이메일</label>
+      <input type="email" id="email" placeholder="example@email.com">
+
+      <label for="message">메시지</label>
+      <textarea id="message" rows="4" maxlength="120" placeholder="메시지를 입력하세요"></textarea>
+      <p class="counter"><span id="messageCount">0</span>/120자</p>
+
+      <button type="submit">보내기</button>
+      <p id="formResult" role="status"></p>
+    </form>
+  </section>
 </main>
+
+<button class="top-button" type="button" onclick="scrollToTop()" aria-label="맨 위로 이동">↑</button>
+
 <footer>
-  <small>&copy; <span id="year"></span> 이름: (여기에 추가)</small>
+  <small>&copy; <span id="year"></span> 조영훈</small>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>

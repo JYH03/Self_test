@@ -3,34 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>인터넷활용 실습 템플릿</title>
+  <title>조영훈 | 개인 홈페이지</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>이름: (여기에 추가)</h1>
-  <p class="subtitle">한 줄 소개: (여기에 추가)</p>
+  <div class="header-inner">
+    <p class="eyebrow">Computer Information Engineering</p>
+    <h1>조영훈</h1>
+    <p class="subtitle">AI · 머신러닝 · 빅데이터에 관심 있는 컴퓨터정보공학부 학생</p>
+    <div class="student-badges" aria-label="학생 정보">
+      <span>학번 2022202078</span>
+      <span>컴퓨터정보공학부</span>
+    </div>
+  </div>
 </header>
-<nav>
+
+<nav aria-label="주요 메뉴">
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="portfolio.html">Portfolio</a>
   <a href="contact.html">Contact</a>
 </nav>
+
 <main class="container">
-<section>
-  <h2>홈</h2>
-  <p>안녕하세요! 저는 <strong>이름: (여기에 추가)</strong> 입니다.</p>
-  <ul>
-    <li>학과/학번: (여기에 추가)</li>
-    <li>관심 분야: (여기에 추가)</li>
-    <li>기술 스택(예: HTML, CSS, JS): (여기에 추가)</li>
-  </ul>
-</section>
+  <section class="hero-card reveal">
+    <div>
+      <p class="section-label">Welcome</p>
+      <h2>홈</h2>
+      <p id="introText">
+        안녕하세요! 저는 <strong>조영훈</strong>입니다. 웹 기술과 데이터를 활용해 문제를 해결하는 개발자를 목표로 공부하고 있습니다.
+      </p>
+      <button type="button" onclick="changeIntro()">자기소개 문구 바꾸기</button>
+    </div>
+    <div class="profile-circle" aria-hidden="true">AI</div>
+  </section>
+
+  <section class="reveal">
+    <h2>기본 정보</h2>
+    <div class="info-grid">
+      <article class="card">
+        <h3>이름</h3>
+        <p>조영훈</p>
+      </article>
+      <article class="card">
+        <h3>학번</h3>
+        <p>2022202078</p>
+      </article>
+      <article class="card">
+        <h3>학과</h3>
+        <p>컴퓨터정보공학부</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>관심 분야</h2>
+    <p class="muted">카드를 클릭하면 간단한 설명을 확인할 수 있습니다.</p>
+    <div class="info-grid interactive-cards">
+      <article class="card toggle-card" tabindex="0">
+        <h3>인공지능 AI</h3>
+        <p class="short-text">지능형 시스템을 만드는 기술 분야</p>
+        <p class="more-text">인공지능은 컴퓨터가 인식, 추론, 학습, 의사결정 같은 지능적 작업을 수행하도록 만드는 넓은 분야입니다.</p>
+      </article>
+      <article class="card toggle-card" tabindex="0">
+        <h3>머신러닝</h3>
+        <p class="short-text">데이터로부터 패턴을 학습하는 기술</p>
+        <p class="more-text">머신러닝은 AI의 핵심 분야로, 사람이 규칙을 모두 작성하지 않아도 데이터에서 규칙과 패턴을 학습해 예측합니다.</p>
+      </article>
+      <article class="card toggle-card" tabindex="0">
+        <h3>빅데이터</h3>
+        <p class="short-text">대규모 데이터를 저장·처리·분석</p>
+        <p class="more-text">빅데이터는 크기, 속도, 다양성이 큰 데이터를 다루는 기술과 방법론이며 AI 모델의 중요한 기반이 됩니다.</p>
+      </article>
+    </div>
+  </section>
 </main>
+
+<button class="top-button" type="button" onclick="scrollToTop()" aria-label="맨 위로 이동">↑</button>
+
 <footer>
-  <small>&copy; <span id="year"></span> 이름: (여기에 추가)</small>
+  <small>&copy; <span id="year"></span> 조영훈</small>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>
