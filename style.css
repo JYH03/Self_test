@@ -360,3 +360,323 @@ footer {
     position: static;
   }
 }
+
+/* =============================================================
+   D-Day 계산기 페이지 전용 스타일
+   기존 보라색 테마와 카드형 디자인을 유지합니다.
+   ============================================================= */
+.dday-section {
+  display: flex;
+  justify-content: center;
+}
+
+.dday-card {
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 45px rgba(124, 58, 237, .13);
+  text-align: center;
+}
+
+.dday-card h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: .4rem;
+}
+
+.dday-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  text-align: left;
+}
+
+.dday-form label {
+  display: grid;
+  gap: .45rem;
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.dday-form input {
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.quick-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .6rem;
+}
+
+.quick-buttons button {
+  padding: .65rem .4rem;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.quick-buttons button:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.dday-main-btn {
+  width: 100%;
+  margin-top: .2rem;
+  font-size: 1rem;
+}
+
+.dday-result {
+  margin-top: 1.6rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #faf5ff, var(--primary-light));
+  border: 1px solid var(--line);
+}
+
+.result-label {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.result-number {
+  display: block;
+  margin: .5rem 0;
+  color: var(--primary);
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.result-detail {
+  margin: 0;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.dday-result.today .result-number {
+  color: #db2777;
+}
+
+.dday-result.past .result-number {
+  color: #6b7280;
+}
+
+.dday-actions {
+  display: flex;
+  justify-content: center;
+  gap: .7rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.dday-actions button {
+  background: #ffffff;
+  color: var(--primary-dark);
+  border: 1px solid var(--line);
+}
+
+.dday-actions button:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .dday-card {
+    padding: 1.3rem;
+  }
+
+  .quick-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* =============================================================
+   랜덤 뽑기 페이지 전용 스타일
+   기존 밝은 배경 + 보라색 포인트 디자인과 맞춰 구성합니다.
+   ============================================================= */
+.random-section {
+  display: flex;
+  justify-content: center;
+}
+
+.random-card {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 45px rgba(124, 58, 237, .13);
+}
+
+.random-card h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: .4rem;
+}
+
+.random-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.random-form label {
+  display: grid;
+  gap: .45rem;
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.random-form textarea {
+  min-height: 140px;
+  line-height: 1.7;
+  font-weight: 650;
+}
+
+.random-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  flex-wrap: wrap;
+}
+
+.check-option {
+  display: flex !important;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .45rem !important;
+  color: var(--text) !important;
+  font-weight: 700 !important;
+}
+
+.check-option input {
+  width: auto;
+  accent-color: var(--primary);
+}
+
+.random-options button {
+  background: #ffffff;
+  color: var(--primary-dark);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.random-options button:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.random-main-btn {
+  width: 100%;
+  font-size: 1rem;
+}
+
+.random-result {
+  margin-top: 1.6rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #faf5ff, var(--primary-light));
+  border: 1px solid var(--line);
+}
+
+.random-result.success .result-number {
+  color: var(--primary);
+}
+
+.random-result.error .result-number {
+  color: #dc2626;
+}
+
+.random-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.random-info-grid article {
+  padding: 1rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .07);
+}
+
+.random-info-grid p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.random-history-wrap {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: #fbfaff;
+  border: 1px dashed var(--line);
+}
+
+
+.random-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-bottom: .7rem;
+}
+
+.random-history-header h3 {
+  margin: 0;
+}
+
+.history-clear-btn {
+  padding: .5rem .8rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--primary-dark);
+  border: 1px solid var(--line);
+  font-size: .85rem;
+  box-shadow: none;
+}
+
+.history-clear-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.history-clear-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.random-history {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.random-history li {
+  margin: .35rem 0;
+}
+
+@media (max-width: 700px) {
+  .random-card {
+    padding: 1.3rem;
+  }
+
+  .random-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
