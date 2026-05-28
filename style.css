@@ -680,3 +680,325 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =============================================================
+   Portfolio 목록형 실습 링크 스타일
+   ============================================================= */
+.practice-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.3rem 0 0;
+  display: grid;
+  gap: 1rem;
+  counter-reset: practice-counter;
+}
+
+.practice-list li {
+  counter-increment: practice-counter;
+  display: grid;
+  grid-template-columns: auto 180px;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .07);
+  transition: .2s;
+}
+
+.practice-list li:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 12px 26px rgba(124, 58, 237, .15);
+}
+
+.practice-list li::before {
+  content: counter(practice-counter);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 900;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.practice-content {
+  grid-column: 1;
+  padding-left: 58px;
+}
+
+.practice-content strong {
+  color: var(--primary-dark);
+  font-size: 1.05rem;
+}
+
+.practice-content p {
+  margin: .35rem 0 0;
+  color: var(--muted);
+}
+
+.practice-link {
+  justify-self: end;
+  display: inline-block;
+  padding: .65rem .9rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.practice-link:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .practice-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-list li::before {
+    grid-column: 1;
+  }
+
+  .practice-content {
+    padding-left: 0;
+  }
+
+  .practice-link {
+    justify-self: start;
+  }
+}
+
+
+/* =============================================================
+   DOM 댓글 목록 / DOM 스타일 변환기 공통 스타일
+   기존 밝은 배경 + 보라색 포인트 디자인과 맞춰 구성합니다.
+   ============================================================= */
+.dom-list-section,
+.dom-style-section {
+  display: flex;
+  justify-content: center;
+}
+
+.dom-practice-card {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 45px rgba(124, 58, 237, .13);
+}
+
+.comment-form {
+  display: grid;
+  gap: .7rem;
+  margin-top: 1.4rem;
+}
+
+.comment-form label {
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.comment-form textarea {
+  min-height: 120px;
+  line-height: 1.7;
+  font-weight: 650;
+}
+
+.comment-actions {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.sub-button {
+  background: #ffffff;
+  color: var(--primary-dark);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.sub-button:hover:not(:disabled) {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.danger-button {
+  color: #b91c1c;
+}
+
+.danger-button:hover:not(:disabled) {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.comment-board {
+  margin-top: 1.3rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: #fbfaff;
+  border: 1px dashed var(--line);
+}
+
+.comment-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-bottom: .8rem;
+}
+
+.comment-board-header h3 {
+  margin: 0;
+}
+
+.comment-total {
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 800;
+  font-size: .9rem;
+}
+
+.comment-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .7rem;
+}
+
+.comment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  padding: .95rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .06);
+}
+
+.comment-text {
+  margin: 0 0 .25rem;
+  font-weight: 750;
+}
+
+.comment-time {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.comment-delete-btn {
+  flex: 0 0 auto;
+  padding: .5rem .75rem;
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  box-shadow: none;
+}
+
+.comment-delete-btn:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.empty-comment {
+  padding: 1rem;
+  border-radius: 14px;
+  color: var(--muted);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.style-preview {
+  margin: 1.4rem 0 .7rem;
+  padding: 1.6rem;
+  border-radius: 20px;
+  background: var(--primary-light);
+  border: 2px solid var(--line);
+  color: var(--primary-dark);
+  text-align: center;
+  font-size: 22px;
+  font-weight: 900;
+  transition: all .25s ease;
+}
+
+
+.style-preview.faded-preview {
+  opacity: .28;
+  filter: blur(1px);
+}
+
+.style-preview.full-hidden {
+  display: none;
+}
+
+.style-status {
+  margin: 0 0 1.2rem;
+  padding: .7rem 1rem;
+  border-radius: 14px;
+  background: #fbfaff;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  text-align: center;
+  font-weight: 700;
+}
+
+.style-control-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.control-group {
+  padding: 1rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .06);
+}
+
+.control-group h3 {
+  margin-bottom: .8rem;
+}
+
+.control-group button {
+  margin: .2rem;
+  padding: .6rem .85rem;
+}
+
+@media (max-width: 650px) {
+  .dom-practice-card {
+    padding: 1.3rem;
+  }
+
+  .comment-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .comment-delete-btn {
+    align-self: flex-end;
+  }
+}

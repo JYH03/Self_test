@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>댓글 추가/삭제 | 조영훈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">DOM Practice</p>
+    <h1>댓글 추가/삭제</h1>
+    <p class="subtitle">DOM 요소를 생성하고 목록에 추가하거나 삭제하는 실습입니다.</p>
+  </div>
+</header>
+
+<nav aria-label="주요 메뉴">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main class="container">
+  <section class="reveal dom-list-section">
+    <div class="dom-practice-card">
+      <p class="section-label">Practice 3</p>
+      <h2>💬 DOM 댓글 목록</h2>
+      <p class="muted">
+        댓글을 입력하면 JavaScript가 새로운 li 요소를 만들고, 작성 시간과 함께 목록에 추가합니다.
+      </p>
+
+      <form class="comment-form" id="commentForm">
+        <label for="commentInput">댓글 내용</label>
+        <textarea id="commentInput" rows="4" maxlength="120" placeholder="예: 오늘 수업에서 DOM 조작을 배웠습니다."></textarea>
+        <p class="counter"><span id="commentInputCount">0</span> / 120자</p>
+
+        <div class="comment-actions">
+          <button type="submit">댓글 추가</button>
+          <button type="button" id="sampleCommentBtn" class="sub-button">예시 입력</button>
+          <button type="button" id="clearCommentsBtn" class="sub-button danger-button">전체 삭제</button>
+        </div>
+      </form>
+
+      <div class="comment-board">
+        <div class="comment-board-header">
+          <h3>댓글 목록</h3>
+          <span id="commentTotal" class="comment-total">0개</span>
+        </div>
+        <ul id="commentList" class="comment-list">
+          <li class="empty-comment">아직 작성된 댓글이 없습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="top-button" type="button" onclick="scrollToTop()" aria-label="맨 위로 이동">↑</button>
+
+<footer>
+  <small>&copy; <span id="year"></span> 조영훈</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

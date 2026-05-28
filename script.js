@@ -15,7 +15,7 @@
     // dday.html, random.html은 Portfolio의 하위 실습 페이지이므로
     // Portfolio 메뉴가 활성화되도록 처리합니다.
     if (href === currentPage ||
-        ((currentPage === 'dday.html' || currentPage === 'random.html') && href === 'portfolio.html')) {
+        (['dday.html', 'random.html', 'dom_list.html', 'dom_style.html'].includes(currentPage) && href === 'portfolio.html')) {
       link.classList.add('active');
     }
   });
@@ -440,4 +440,319 @@ function scrollToTop() {
   }
 
   renderHistory();
+})();
+
+
+// DOM 댓글 목록 페이지 기능
+(function () {
+  var form = document.getElementById('commentForm');
+  var input = document.getElementById('commentInput');
+  var count = document.getElementById('commentInputCount');
+  var list = document.getElementById('commentList');
+  var total = document.getElementById('commentTotal');
+  var sampleBtn = document.getElementById('sampleCommentBtn');
+  var clearBtn = document.getElementById('clearCommentsBtn');
+
+  if (!form || !input || !list) { return; }
+
+  function formatTime(date) {
+    var year = date.getFullYear();
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var day = String(date.getDate()).padStart(2, '0');
+    var hour = String(date.getHours()).padStart(2, '0');
+    var minute = String(date.getMinutes()).padStart(2, '0');
+    var second = String(date.getSeconds()).padStart(2, '0');
+    return year + '.' + month + '.' + day + ' ' + hour + ':' + minute + ':' + second;
+  }
+
+  function getCommentItems() {
+    return list.querySelectorAll('li.comment-item');
+  }
+
+  function updateCommentState() {
+    var length = getCommentItems().length;
+
+    if (total) {
+      total.textContent = length + '개';
+    }
+
+    if (clearBtn) {
+      clearBtn.disabled = length === 0;
+    }
+
+    var empty = list.querySelector('.empty-comment');
+
+    if (length === 0 && !empty) {
+      var emptyLi = document.createElement('li');
+      emptyLi.className = 'empty-comment';
+      emptyLi.textContent = '아직 작성된 댓글이 없습니다.';
+      list.appendChild(emptyLi);
+    }
+
+    if (length > 0 && empty) {
+      empty.remove();
+    }
+  }
+
+  function addComment(text) {
+    var li = document.createElement('li');
+    li.className = 'comment-item';
+
+    var body = document.createElement('div');
+    body.className = 'comment-body';
+
+    var content = document.createElement('p');
+    content.className = 'comment-text';
+    content.textContent = text;
+
+    var meta = document.createElement('span');
+    meta.className = 'comment-time';
+    meta.textContent = '작성 시간: ' + formatTime(new Date());
+
+    body.appendChild(content);
+    body.appendChild(meta);
+
+    var deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'comment-delete-btn';
+    deleteBtn.textContent = '삭제';
+    deleteBtn.addEventListener('click', function () {
+      li.remove();
+      updateCommentState();
+    });
+
+    li.appendChild(body);
+    li.appendChild(deleteBtn);
+    list.prepend(li);
+    updateCommentState();
+  }
+
+  input.addEventListener('input', function () {
+    if (count) {
+      count.textContent = input.value.length;
+    }
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var text = input.value.trim();
+
+    if (text === '') {
+      input.focus();
+      input.placeholder = '댓글을 먼저 입력해주세요.';
+      return;
+    }
+
+    addComment(text);
+    input.value = '';
+
+    if (count) {
+      count.textContent = '0';
+    }
+
+    input.focus();
+  });
+
+  if (sampleBtn) {
+    sampleBtn.addEventListener('click', function () {
+      input.value = 'DOM을 사용하면 JavaScript로 HTML 요소를 직접 추가하고 삭제할 수 있습니다.';
+      if (count) {
+        count.textContent = input.value.length;
+      }
+      input.focus();
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      getCommentItems().forEach(function (item) {
+        item.remove();
+      });
+      updateCommentState();
+    });
+  }
+
+  updateCommentState();
+})();
+
+
+// DOM 스타일 변환기 페이지 기능
+(function () {
+  var target = document.getElementById('domStyleTarget');
+  var status = document.getElementById('styleStatus');
+  var fontMinBtn = document.getElementById('fontMinBtn');
+  var fontMaxBtn = document.getElementById('fontMaxBtn');
+  var fontUpBtn = document.getElementById('fontUpBtn');
+  var fontDownBtn = document.getElementById('fontDownBtn');
+  var toggleBoldBtn = document.getElementById('toggleBoldBtn');
+  var toggleSoftBtn = document.getElementById('toggleSoftBtn');
+  var toggleVisibleBtn = document.getElementById('toggleVisibleBtn');
+  var resetBtn = document.getElementById('resetStyleBtn');
+  var colorButtons = document.querySelectorAll('[data-text-color]');
+  var bgButtons = document.querySelectorAll('[data-bg-color]');
+  var fontButtons = document.querySelectorAll('[data-font-family]');
+
+  if (!target) { return; }
+
+  var minFontSize = 14;
+  var maxFontSize = 42;
+  var fontSize = 22;
+  var isBold = true;
+  var isSoft = false;
+  var isHidden = false;
+  var currentFontName = '기본 폰트';
+
+  function updateStatus() {
+    if (!status) { return; }
+
+    var options = ['현재 글자 크기: ' + fontSize + 'px', currentFontName];
+
+    if (isBold) {
+      options.push('굵게');
+    }
+
+    if (isSoft) {
+      options.push('연하게/흐릿하게');
+    }
+
+    if (isHidden) {
+      options.push('완전히 숨김');
+    }
+
+    status.textContent = options.join(' · ');
+  }
+
+  function applySize() {
+    target.style.fontSize = fontSize + 'px';
+    updateStatus();
+  }
+
+  if (fontMinBtn) {
+    fontMinBtn.addEventListener('click', function () {
+      fontSize = minFontSize;
+      applySize();
+    });
+  }
+
+  if (fontMaxBtn) {
+    fontMaxBtn.addEventListener('click', function () {
+      fontSize = maxFontSize;
+      applySize();
+    });
+  }
+
+  if (fontUpBtn) {
+    fontUpBtn.addEventListener('click', function () {
+      if (fontSize < maxFontSize) {
+        fontSize += 2;
+      }
+      applySize();
+    });
+  }
+
+  if (fontDownBtn) {
+    fontDownBtn.addEventListener('click', function () {
+      if (fontSize > minFontSize) {
+        fontSize -= 2;
+      }
+      applySize();
+    });
+  }
+
+  colorButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      target.style.color = button.dataset.textColor;
+    });
+  });
+
+  bgButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      target.style.backgroundColor = button.dataset.bgColor;
+    });
+  });
+
+  fontButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var font = button.dataset.fontFamily;
+
+      if (font === 'serif') {
+        target.style.fontFamily = 'Georgia, "Times New Roman", "Noto Serif KR", serif';
+        currentFontName = '명조 폰트';
+      } else if (font === 'mono') {
+        target.style.fontFamily = '"Courier New", Consolas, monospace';
+        currentFontName = '고정폭 폰트';
+      } else if (font === 'round') {
+        target.style.fontFamily = '"Trebuchet MS", "Noto Sans KR", "Malgun Gothic", sans-serif';
+        currentFontName = '둥근 폰트';
+      } else {
+        target.style.fontFamily = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif';
+        currentFontName = '기본 폰트';
+      }
+
+      updateStatus();
+    });
+  });
+
+  if (toggleBoldBtn) {
+    toggleBoldBtn.addEventListener('click', function () {
+      isBold = !isBold;
+      target.style.fontWeight = isBold ? '900' : '500';
+      toggleBoldBtn.textContent = isBold ? '굵게 해제' : '굵게';
+      updateStatus();
+    });
+  }
+
+  if (toggleSoftBtn) {
+    toggleSoftBtn.addEventListener('click', function () {
+      isSoft = !isSoft;
+      target.classList.toggle('faded-preview', isSoft);
+      toggleSoftBtn.textContent = isSoft ? '선명하게' : '연하게';
+      updateStatus();
+    });
+  }
+
+  if (toggleVisibleBtn) {
+    toggleVisibleBtn.addEventListener('click', function () {
+      isHidden = !isHidden;
+      target.classList.toggle('full-hidden', isHidden);
+      toggleVisibleBtn.textContent = isHidden ? '다시 보이기' : '숨기기';
+      updateStatus();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      fontSize = 22;
+      isBold = true;
+      isSoft = false;
+      isHidden = false;
+      currentFontName = '기본 폰트';
+
+      target.removeAttribute('style');
+      target.classList.remove('faded-preview', 'full-hidden');
+      target.style.fontSize = fontSize + 'px';
+      target.style.fontWeight = '900';
+
+      if (toggleBoldBtn) {
+        toggleBoldBtn.textContent = '굵게 해제';
+      }
+
+      if (toggleSoftBtn) {
+        toggleSoftBtn.textContent = '연하게';
+      }
+
+      if (toggleVisibleBtn) {
+        toggleVisibleBtn.textContent = '숨기기';
+      }
+
+      updateStatus();
+    });
+  }
+
+  if (toggleBoldBtn) {
+    toggleBoldBtn.textContent = '굵게 해제';
+  }
+
+  applySize();
 })();
