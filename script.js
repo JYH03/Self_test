@@ -15,7 +15,7 @@
     // dday.html, random.html은 Portfolio의 하위 실습 페이지이므로
     // Portfolio 메뉴가 활성화되도록 처리합니다.
     if (href === currentPage ||
-        (['dday.html', 'random.html', 'dom_list.html', 'dom_style.html'].includes(currentPage) && href === 'portfolio.html')) {
+        (['dday.html', 'random.html', 'dom_list.html', 'dom_style.html', 'event_order.html', 'event_car.html'].includes(currentPage) && href === 'portfolio.html')) {
       link.classList.add('active');
     }
   });
@@ -755,4 +755,654 @@ function scrollToTop() {
   }
 
   applySize();
+})();
+
+// 스마트 피자 주문서 페이지 기능
+(function () {
+  var form = document.getElementById('pizzaOrderForm');
+  var checks = document.querySelectorAll('.menu-check');
+  var qtys = document.querySelectorAll('.menu-qty');
+  var totalInput = document.getElementById('total');
+  var subtotalText = document.getElementById('subtotalText');
+  var discountText = document.getElementById('discountText');
+  var finalTotalText = document.getElementById('finalTotalText');
+  var summaryList = document.getElementById('orderSummaryList');
+  var addr = document.getElementById('addr');
+  var addressMessage = document.getElementById('addressMessage');
+  var phone = document.getElementById('phone');
+  var phoneMessage = document.getElementById('phoneMessage');
+  var memo = document.getElementById('orderMemo');
+  var memoCount = document.getElementById('orderMemoCount');
+  var coupon = document.getElementById('couponCode');
+  var couponBtn = document.getElementById('applyCouponBtn');
+  var result = document.getElementById('orderResult');
+
+  if (!form || !totalInput) { return; }
+
+  var discountRate = 0;
+  var MIN_ORDER_AMOUNT = 15000;
+
+  function formatWon(number) {
+    return number.toLocaleString('ko-KR') + '원';
+  }
+
+  function escapeHtml(text) {
+    return text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function getQuantity(qty) {
+    var value = parseInt(qty.value, 10);
+    if (isNaN(value) || value < 1) {
+      value = 1;
+    }
+    if (value > 20) {
+      value = 20;
+    }
+    qty.value = value;
+    return value;
+  }
+
+  // 가격 계산 함수: onchange와 input 이벤트가 발생할 때마다 실행됩니다.
+  function recalc() {
+    var subtotal = 0;
+    var summary = [];
+
+    checks.forEach(function (check, index) {
+      var qty = qtys[index];
+      qty.disabled = !check.checked;
+
+      if (check.checked) {
+        var price = parseInt(check.value, 10);
+        var quantity = getQuantity(qty);
+        var lineTotal = price * quantity;
+        subtotal += lineTotal;
+        summary.push({
+          name: check.dataset.name,
+          quantity: quantity,
+          lineTotal: lineTotal
+        });
+      }
+    });
+
+    var discount = Math.floor(subtotal * discountRate);
+    var finalTotal = subtotal - discount;
+
+    totalInput.value = finalTotal;
+    if (subtotalText) { subtotalText.textContent = formatWon(subtotal); }
+    if (discountText) { discountText.textContent = discount > 0 ? '-' + formatWon(discount) : '0원'; }
+    if (finalTotalText) { finalTotalText.textContent = formatWon(finalTotal); }
+
+    if (summaryList) {
+      if (summary.length === 0) {
+        summaryList.innerHTML = '<li>선택된 메뉴가 없습니다.</li>';
+      } else {
+        summaryList.innerHTML = summary.map(function (item) {
+          return '<li>' + escapeHtml(item.name) + ' × ' + item.quantity + '개 <br><strong>' + formatWon(item.lineTotal) + '</strong></li>';
+        }).join('');
+      }
+    }
+
+    return finalTotal;
+  }
+
+  function hasSelectedPizza() {
+    var selectedPizza = false;
+
+    checks.forEach(function (check) {
+      if (check.checked && check.dataset.category === 'pizza') {
+        selectedPizza = true;
+      }
+    });
+
+    return selectedPizza;
+  }
+
+  function checkAddress(showAlert) {
+    if (!addr || !addressMessage) { return true; }
+
+    if (addr.value.trim() === '') {
+      addressMessage.textContent = '배달 주소가 비어 있습니다. 주문하기를 누르면 주소 입력 안내가 표시됩니다.';
+      addressMessage.className = 'field-message error';
+
+      // 주소가 비어 있어도 입력칸에 강제로 포커스를 되돌리지 않습니다.
+      if (showAlert) {
+        alert('배달 주소를 입력해주세요.');
+      }
+      return false;
+    }
+
+    addressMessage.textContent = '주소가 입력되었습니다.';
+    addressMessage.className = 'field-message success';
+    return true;
+  }
+
+  function getPhoneSuffixDigits() {
+    if (!phone) { return ''; }
+
+    var digits = phone.value.replace(/\D/g, '');
+
+    // 기본 앞자리는 항상 010으로 고정합니다.
+    // 사용자가 전체 선택 후 8자리만 입력해도 010 뒤 번호로 처리합니다.
+    if (digits.indexOf('010') === 0) {
+      digits = digits.slice(3);
+    }
+
+    return digits.slice(0, 8);
+  }
+
+  function getPhoneDigits() {
+    return '010' + getPhoneSuffixDigits();
+  }
+
+  function formatPhoneInput() {
+    if (!phone) { return; }
+
+    var suffix = getPhoneSuffixDigits();
+    var formatted = '010-';
+
+    if (suffix.length > 4) {
+      formatted += suffix.slice(0, 4) + '-' + suffix.slice(4);
+    } else {
+      formatted += suffix;
+    }
+
+    phone.value = formatted;
+
+    if (phoneMessage) {
+      if (suffix.length === 8) {
+        phoneMessage.textContent = '연락처 형식이 올바릅니다.';
+        phoneMessage.className = 'field-message success';
+      } else {
+        phoneMessage.textContent = '숫자만 입력하세요. 현재 ' + suffix.length + '자리 입력됨 / 8자리 필요';
+        phoneMessage.className = 'field-message';
+      }
+    }
+  }
+
+  function checkPhone() {
+    if (!phone) { return true; }
+
+    var suffix = getPhoneSuffixDigits();
+    formatPhoneInput();
+
+    if (suffix.length !== 8) {
+      if (phoneMessage) {
+        phoneMessage.textContent = '010 뒤에 숫자 8자리를 입력해주세요.';
+        phoneMessage.className = 'field-message error';
+      }
+      return false;
+    }
+
+    if (phoneMessage) {
+      phoneMessage.textContent = '연락처 형식이 올바릅니다.';
+      phoneMessage.className = 'field-message success';
+    }
+    return true;
+  }
+
+  checks.forEach(function (check) {
+    check.addEventListener('change', recalc); // onchange 역할
+  });
+
+  qtys.forEach(function (qty) {
+    qty.addEventListener('change', recalc); // 수량 변경 감지
+    qty.addEventListener('keyup', recalc);
+    qty.addEventListener('input', recalc);
+  });
+
+  if (addr) {
+    addr.addEventListener('blur', function () { // onblur 역할
+      // 입력칸을 벗어날 때는 안내 문구만 바꾸고 alert/focus는 실행하지 않습니다.
+      // 실제 경고창은 주문하기 버튼을 눌렀을 때만 표시합니다.
+      checkAddress(false);
+    });
+  }
+
+  if (phone) {
+    phone.addEventListener('input', formatPhoneInput);
+    phone.addEventListener('blur', checkPhone);
+  }
+
+  if (memo && memoCount) {
+    memo.addEventListener('input', function () {
+      memoCount.textContent = memo.value.length;
+    });
+  }
+
+  if (couponBtn && coupon) {
+    couponBtn.addEventListener('click', function () {
+      if (coupon.value.trim().toUpperCase() === 'STUDENT10') {
+        discountRate = 0.1;
+        couponBtn.textContent = '10% 적용됨';
+        couponBtn.disabled = true;
+        if (result) {
+          result.textContent = '학생 할인 코드가 적용되었습니다.';
+          result.className = 'order-result success';
+        }
+      } else {
+        discountRate = 0;
+        if (result) {
+          result.textContent = '사용 가능한 할인 코드는 STUDENT10입니다.';
+          result.className = 'order-result error';
+        }
+      }
+      recalc();
+    });
+  }
+
+  form.addEventListener('submit', function (event) { // onsubmit 역할
+    event.preventDefault(); // 페이지 이동 방지
+
+    var total = recalc();
+
+    if (total === 0) {
+      if (result) {
+        result.textContent = '메뉴를 하나 이상 선택해주세요.';
+        result.className = 'order-result error';
+      }
+      alert('메뉴를 선택해주세요.');
+      return false;
+    }
+
+    if (!hasSelectedPizza()) {
+      if (result) {
+        result.textContent = '피자 메뉴를 1개 이상 선택해야 주문할 수 있습니다.';
+        result.className = 'order-result error';
+      }
+      alert('피자 메뉴를 선택해주세요.');
+      return false;
+    }
+
+    if (total < MIN_ORDER_AMOUNT) {
+      if (result) {
+        result.textContent = '최소 주문 금액은 15,000원입니다. 현재 금액: ' + formatWon(total);
+        result.className = 'order-result error';
+      }
+      alert('최소 주문 금액은 15,000원입니다.');
+      return false;
+    }
+
+    if (!checkAddress(true)) {
+      if (result) {
+        result.textContent = '배달 주소를 입력해야 주문할 수 있습니다.';
+        result.className = 'order-result error';
+      }
+      return false;
+    }
+
+    if (!checkPhone()) {
+      if (result) {
+        result.textContent = '연락처는 010 뒤에 숫자 8자리를 입력해주세요. 예: 010-1234-5678';
+        result.className = 'order-result error';
+      }
+      if (phone) { phone.focus(); }
+      return false;
+    }
+
+    var message = '주문 완료! 총액: ' + formatWon(total);
+    if (result) {
+      result.textContent = message + ' 페이지 이동 없이 주문 확인만 표시됩니다.';
+      result.className = 'order-result success';
+    }
+    alert(message);
+    return false;
+  });
+
+  form.addEventListener('reset', function () {
+    setTimeout(function () {
+      discountRate = 0;
+      checks.forEach(function (check) { check.checked = false; });
+      qtys.forEach(function (qty) {
+        qty.value = 1;
+        qty.disabled = true;
+      });
+      if (couponBtn) {
+        couponBtn.textContent = '쿠폰 적용';
+        couponBtn.disabled = false;
+      }
+      if (memoCount) { memoCount.textContent = '0'; }
+      if (addressMessage) {
+        addressMessage.textContent = '주문하기를 누를 때 배달 주소 입력 여부를 확인합니다.';
+        addressMessage.className = 'field-message';
+      }
+      if (phone) {
+        phone.value = '010-';
+      }
+      if (phoneMessage) {
+        phoneMessage.textContent = '숫자만 입력하세요.';
+        phoneMessage.className = 'field-message';
+      }
+      if (result) {
+        result.textContent = '메뉴를 선택하면 계산 결과가 표시됩니다.';
+        result.className = 'order-result';
+      }
+      recalc();
+    }, 0);
+  });
+
+  if (phone) {
+    formatPhoneInput();
+  }
+  recalc();
+})();
+
+
+// 키보드 자동차 페이지 기능
+(function () {
+  var stage = document.getElementById('carStage');
+  var car = document.getElementById('car');
+  var stepRange = document.getElementById('carStepRange');
+  var stepValue = document.getElementById('carStepValue');
+  var resetBtn = document.getElementById('resetCarBtn');
+  var centerBtn = document.getElementById('centerCarBtn');
+  var trailBtn = document.getElementById('toggleTrailBtn');
+  var positionText = document.getElementById('carPositionText');
+  var keyText = document.getElementById('carKeyText');
+  var countText = document.getElementById('carMoveCount');
+  var message = document.getElementById('carMessage');
+  var padButtons = document.querySelectorAll('[data-car-move]');
+
+  if (!stage || !car) { return; }
+
+  var x = 100;
+  var y = 100;
+  var step = 10;
+  var moveCount = 0;
+  var trailOn = false;
+
+  // 여러 방향키를 동시에 눌렀을 때를 처리하기 위한 상태 저장 객체입니다.
+  var pressedKeys = {
+    left: false,
+    up: false,
+    right: false,
+    down: false
+  };
+
+  var moveTimer = null;
+  var moveInterval = 70; // 키를 꾹 누르고 있을 때 이동되는 간격(ms)
+
+  function getMaxX() {
+    return stage.clientWidth - car.offsetWidth;
+  }
+
+  function getMaxY() {
+    return stage.clientHeight - car.offsetHeight;
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function updateInfo(keyName, bumped) {
+    if (positionText) { positionText.textContent = 'x: ' + x + ', y: ' + y; }
+    if (keyText && keyName) { keyText.textContent = keyName; }
+    if (countText) { countText.textContent = moveCount + '회'; }
+
+    if (message) {
+      if (bumped) {
+        message.textContent = '경계에 도착했습니다. 자동차는 경기장 밖으로 나갈 수 없습니다.';
+        message.classList.add('warn');
+      } else {
+        message.textContent = '정상 이동했습니다. 방향키 또는 버튼으로 계속 조작할 수 있습니다.';
+        message.classList.remove('warn');
+      }
+    }
+  }
+
+  function drawTrailAt(posX, posY) {
+    if (!trailOn) { return; }
+
+    var dot = document.createElement('span');
+    dot.className = 'trail-dot';
+
+    // 이동 후 좌표가 아니라 이동 전 좌표에 경로를 남깁니다.
+    // 자동차에는 left/top transition이 있어서 새 좌표에 점을 찍으면
+    // 방향키를 꾹 누를 때 점이 자동차보다 앞서 보일 수 있습니다.
+    dot.style.left = (posX + car.offsetWidth / 2 - 4) + 'px';
+    dot.style.top = (posY + car.offsetHeight / 2 - 4) + 'px';
+    stage.appendChild(dot);
+
+    var dots = stage.querySelectorAll('.trail-dot');
+    if (dots.length > 35) {
+      dots[0].remove();
+    }
+  }
+
+  function applyPosition(keyName, bumped) {
+    car.style.left = x + 'px';
+    car.style.top = y + 'px';
+    car.classList.toggle('bump', Boolean(bumped));
+    setTimeout(function () { car.classList.remove('bump'); }, 180);
+    updateInfo(keyName, bumped);
+  }
+
+  function getDirectionName(direction) {
+    var names = {
+      left: 'Left ←',
+      up: 'Up ↑',
+      right: 'Right →',
+      down: 'Down ↓'
+    };
+    return names[direction] || '';
+  }
+
+  function getPressedKeyName() {
+    var order = ['up', 'left', 'down', 'right'];
+    var names = [];
+
+    order.forEach(function (direction) {
+      if (pressedKeys[direction]) {
+        names.push(getDirectionName(direction));
+      }
+    });
+
+    if (names.length >= 2) {
+      return '대각 이동: ' + names.join(' + ');
+    }
+
+    return names[0] || '';
+  }
+
+  function updatePadActive() {
+    padButtons.forEach(function (button) {
+      var direction = button.dataset.carMove;
+      button.classList.toggle('is-pressed', Boolean(pressedKeys[direction]));
+    });
+  }
+
+  function hasPressedKey() {
+    return pressedKeys.left || pressedKeys.up || pressedKeys.right || pressedKeys.down;
+  }
+
+  function moveByVector(dx, dy, keyName) {
+    if (dx === 0 && dy === 0) { return; }
+
+    var beforeX = x;
+    var beforeY = y;
+    var nextX = x + dx * step;
+    var nextY = y + dy * step;
+
+    x = clamp(nextX, 0, getMaxX());
+    y = clamp(nextY, 0, getMaxY());
+
+    var bumped = (x !== nextX || y !== nextY);
+    if (x !== beforeX || y !== beforeY) {
+      moveCount++;
+      drawTrailAt(beforeX, beforeY);
+    }
+    applyPosition(keyName, bumped);
+  }
+
+  function move(direction) {
+    var dx = 0;
+    var dy = 0;
+
+    if (direction === 'left') { dx = -1; }
+    if (direction === 'right') { dx = 1; }
+    if (direction === 'up') { dy = -1; }
+    if (direction === 'down') { dy = 1; }
+
+    moveByVector(dx, dy, getDirectionName(direction));
+  }
+
+  function moveFromPressedKeys() {
+    var dx = 0;
+    var dy = 0;
+
+    if (pressedKeys.left) { dx -= 1; }
+    if (pressedKeys.right) { dx += 1; }
+    if (pressedKeys.up) { dy -= 1; }
+    if (pressedKeys.down) { dy += 1; }
+
+    moveByVector(dx, dy, getPressedKeyName());
+  }
+
+  function startMoveLoop() {
+    if (moveTimer) { return; }
+
+    moveFromPressedKeys();
+    moveTimer = setInterval(function () {
+      if (!hasPressedKey()) {
+        stopMoveLoop();
+        return;
+      }
+      moveFromPressedKeys();
+    }, moveInterval);
+  }
+
+  function stopMoveLoop() {
+    if (moveTimer) {
+      clearInterval(moveTimer);
+      moveTimer = null;
+    }
+  }
+
+  function clearPressedKeys() {
+    pressedKeys.left = false;
+    pressedKeys.up = false;
+    pressedKeys.right = false;
+    pressedKeys.down = false;
+    updatePadActive();
+    stopMoveLoop();
+  }
+
+  function resetPosition(center) {
+    if (center) {
+      x = Math.round(getMaxX() / 2);
+      y = Math.round(getMaxY() / 2);
+    } else {
+      x = 100;
+      y = 100;
+    }
+    x = clamp(x, 0, getMaxX());
+    y = clamp(y, 0, getMaxY());
+    moveCount = 0;
+    clearPressedKeys();
+    stage.querySelectorAll('.trail-dot').forEach(function (dot) { dot.remove(); });
+    applyPosition(center ? '가운데 이동' : '시작 위치', false);
+    stage.focus();
+  }
+
+  document.addEventListener('keydown', function (event) { // onkeydown 역할
+    var keyMap = {
+      37: 'left',
+      38: 'up',
+      39: 'right',
+      40: 'down'
+    };
+    var direction = keyMap[event.keyCode];
+
+    if (direction) {
+      event.preventDefault(); // 방향키로 페이지가 스크롤되는 기본 동작 방지
+      pressedKeys[direction] = true;
+      updatePadActive();
+      startMoveLoop();
+    }
+
+    if (event.code === 'Space') {
+      event.preventDefault();
+      resetPosition(false);
+    }
+  });
+
+  document.addEventListener('keyup', function (event) {
+    var keyMap = {
+      37: 'left',
+      38: 'up',
+      39: 'right',
+      40: 'down'
+    };
+    var direction = keyMap[event.keyCode];
+
+    if (direction) {
+      event.preventDefault();
+      pressedKeys[direction] = false;
+      updatePadActive();
+
+      if (!hasPressedKey()) {
+        stopMoveLoop();
+      }
+    }
+  });
+
+  if (stepRange) {
+    stepRange.addEventListener('input', function () {
+      step = parseInt(stepRange.value, 10);
+      if (stepValue) { stepValue.textContent = step; }
+      stage.focus();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      resetPosition(false);
+    });
+  }
+
+  if (centerBtn) {
+    centerBtn.addEventListener('click', function () {
+      resetPosition(true);
+    });
+  }
+
+  if (trailBtn) {
+    trailBtn.addEventListener('click', function () {
+      trailOn = !trailOn;
+      trailBtn.textContent = trailOn ? '이동 경로 끄기' : '이동 경로 켜기';
+      if (!trailOn) {
+        stage.querySelectorAll('.trail-dot').forEach(function (dot) { dot.remove(); });
+      }
+      stage.focus();
+    });
+  }
+
+  padButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var direction = button.dataset.carMove;
+      move(direction);
+      button.classList.add('is-pressed');
+      setTimeout(function () {
+        if (!pressedKeys[direction]) {
+          button.classList.remove('is-pressed');
+        }
+      }, 140);
+      stage.focus();
+    });
+  });
+
+  window.addEventListener('blur', clearPressedKeys);
+
+  window.addEventListener('resize', function () {
+    x = clamp(x, 0, getMaxX());
+    y = clamp(y, 0, getMaxY());
+    applyPosition('화면 크기 변경', false);
+  });
+
+  applyPosition('초기 위치', false);
+  stage.focus();
 })();

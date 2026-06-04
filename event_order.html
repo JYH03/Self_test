@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>스마트 피자 주문서 | 조영훈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Event Practice</p>
+    <h1>스마트 피자 주문서</h1>
+    <p class="subtitle">onchange · onblur · onsubmit 이벤트를 활용한 실시간 주문 계산</p>
+  </div>
+</header>
+
+<nav aria-label="주요 메뉴">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main class="container">
+  <section class="reveal event-order-section">
+    <div class="event-practice-card order-card">
+      <p class="section-label">Practice 5</p>
+      <h2>🍕 스마트 피자 주문서</h2>
+      <p class="muted">
+        메뉴를 선택하거나 수량을 바꾸면 합계가 바로 계산됩니다. 주소 입력 확인과 주문 전송 제어도 함께 확인할 수 있습니다.
+      </p>
+
+      <form id="pizzaOrderForm" class="pizza-order-form" action="#" novalidate>
+        <div class="order-layout">
+          <div>
+            <fieldset id="menu_box" class="menu-box">
+              <legend>메뉴 선택</legend>
+
+              <article class="pizza-menu-item">
+                <label class="menu-check-label">
+                  <input type="checkbox" class="menu-check" value="15000" data-name="콤비네이션 피자" data-category="pizza">
+                  <span>
+                    <strong>콤비네이션 피자</strong>
+                    <small>15,000원</small>
+                  </span>
+                </label>
+                <label class="qty-label">
+                  수량
+                  <input type="number" class="menu-qty" value="1" min="1" max="20" disabled>
+                </label>
+              </article>
+
+              <article class="pizza-menu-item">
+                <label class="menu-check-label">
+                  <input type="checkbox" class="menu-check" value="12000" data-name="페퍼로니 피자" data-category="pizza">
+                  <span>
+                    <strong>페퍼로니 피자</strong>
+                    <small>12,000원</small>
+                  </span>
+                </label>
+                <label class="qty-label">
+                  수량
+                  <input type="number" class="menu-qty" value="1" min="1" max="20" disabled>
+                </label>
+              </article>
+
+              <article class="pizza-menu-item">
+                <label class="menu-check-label">
+                  <input type="checkbox" class="menu-check" value="13000" data-name="포테이토 피자" data-category="pizza">
+                  <span>
+                    <strong>포테이토 피자</strong>
+                    <small>13,000원</small>
+                  </span>
+                </label>
+                <label class="qty-label">
+                  수량
+                  <input type="number" class="menu-qty" value="1" min="1" max="20" disabled>
+                </label>
+              </article>
+
+              <article class="pizza-menu-item">
+                <label class="menu-check-label">
+                  <input type="checkbox" class="menu-check" value="2000" data-name="치즈 토핑 추가" data-category="side">
+                  <span>
+                    <strong>치즈 토핑 추가</strong>
+                    <small>2,000원</small>
+                  </span>
+                </label>
+                <label class="qty-label">
+                  수량
+                  <input type="number" class="menu-qty" value="1" min="1" max="20" disabled>
+                </label>
+              </article>
+
+              <article class="pizza-menu-item">
+                <label class="menu-check-label">
+                  <input type="checkbox" class="menu-check" value="1500" data-name="콜라 1.25L" data-category="side">
+                  <span>
+                    <strong>콜라 1.25L</strong>
+                    <small>1,500원</small>
+                  </span>
+                </label>
+                <label class="qty-label">
+                  수량
+                  <input type="number" class="menu-qty" value="1" min="1" max="20" disabled>
+                </label>
+              </article>
+            </fieldset>
+
+            <div class="order-field-grid">
+              <label>
+                배달 주소
+                <input type="text" id="addr" placeholder="예: 서울시 노원구 광운로 20" autocomplete="street-address">
+                <span id="addressMessage" class="field-message">주문하기를 누를 때 배달 주소 입력 여부를 확인합니다.</span>
+              </label>
+
+              <label>
+                연락처
+                <input type="tel" id="phone" value="010-" placeholder="010 뒤 8자리 입력" autocomplete="tel" inputmode="numeric" maxlength="13">
+                <span id="phoneMessage" class="field-message">숫자만 입력하세요.</span>
+              </label>
+            </div>
+
+            <label class="full-field">
+              요청사항
+              <textarea id="orderMemo" rows="3" maxlength="80" placeholder="예: 피클은 빼주세요. 문 앞에 놓아주세요."></textarea>
+              <span class="counter"><span id="orderMemoCount">0</span> / 80자</span>
+            </label>
+
+            <div class="coupon-row">
+              <label>
+                할인 코드
+                <input type="text" id="couponCode" placeholder="STUDENT10 입력 시 10% 할인">
+              </label>
+              <button type="button" id="applyCouponBtn" class="sub-button">쿠폰 적용</button>
+            </div>
+          </div>
+
+          <aside class="order-summary-card" aria-live="polite">
+            <h3>주문 요약</h3>
+            <ul id="orderSummaryList" class="order-summary-list">
+              <li>선택된 메뉴가 없습니다.</li>
+            </ul>
+
+            <div class="order-price-lines">
+              <p><span>메뉴 합계</span><strong id="subtotalText">0원</strong></p>
+              <p><span>할인</span><strong id="discountText">0원</strong></p>
+              <p class="total-line"><span>최종 금액</span><strong id="finalTotalText">0원</strong></p>
+            </div>
+
+            <label class="total-input-label">
+              주문 합계
+              <input type="text" id="total" value="0" readonly> 원
+            </label>
+
+            <p class="order-minimum-note">최소 주문 금액은 15,000원이며, 피자 메뉴를 1개 이상 선택해야 주문할 수 있습니다.</p>
+
+            <div class="order-buttons">
+              <button type="submit">주문하기</button>
+              <button type="reset" id="resetOrderBtn" class="sub-button">초기화</button>
+            </div>
+
+            <p id="orderResult" class="order-result">메뉴를 선택하면 계산 결과가 표시됩니다.</p>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<button class="top-button" type="button" onclick="scrollToTop()" aria-label="맨 위로 이동">↑</button>
+
+<footer>
+  <small>&copy; <span id="year"></span> 조영훈</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>키보드 자동차 | 조영훈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Event Practice</p>
+    <h1>키보드 자동차</h1>
+    <p class="subtitle">onkeydown 이벤트와 화면 경계 체크를 활용한 자동차 이동 실습</p>
+  </div>
+</header>
+
+<nav aria-label="주요 메뉴">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main class="container">
+  <section class="reveal event-car-section">
+    <div class="event-practice-card car-card">
+      <p class="section-label">Practice 6</p>
+      <h2>🚗 키보드 자동차</h2>
+      <p class="muted">
+        방향키(←, ↑, →, ↓)로 자동차를 이동시킵니다. 자동차는 보라색 경기장 밖으로 나갈 수 없습니다.
+      </p>
+
+      <div class="car-toolbar">
+        <label class="step-control">
+          이동 거리
+          <input type="range" id="carStepRange" min="5" max="40" step="5" value="10">
+          <strong><span id="carStepValue">10</span>px</strong>
+        </label>
+
+        <div class="car-toolbar-buttons">
+          <button type="button" id="resetCarBtn" class="sub-button">시작 위치</button>
+          <button type="button" id="centerCarBtn" class="sub-button">가운데 이동</button>
+          <button type="button" id="toggleTrailBtn" class="sub-button">이동 경로 켜기</button>
+        </div>
+      </div>
+
+      <div class="car-stage-wrap">
+        <div id="carStage" class="car-stage" tabindex="0" aria-label="자동차 이동 영역">
+          <div id="car" class="keyboard-car" role="img" aria-label="자동차">🚗</div>
+        </div>
+      </div>
+
+      <div class="car-info-grid">
+        <article>
+          <h3>현재 좌표</h3>
+          <p id="carPositionText">x: 100, y: 100</p>
+        </article>
+        <article>
+          <h3>최근 입력</h3>
+          <p id="carKeyText">아직 입력 없음</p>
+        </article>
+        <article>
+          <h3>이동 횟수</h3>
+          <p id="carMoveCount">0회</p>
+        </article>
+      </div>
+
+      <p id="carMessage" class="car-message">키보드 방향키를 누르거나 아래 버튼을 클릭해보세요.</p>
+
+      <div class="mobile-pad" aria-label="화면 조작 버튼">
+        <button type="button" data-car-move="up">↑</button>
+        <button type="button" data-car-move="left">←</button>
+        <button type="button" data-car-move="down">↓</button>
+        <button type="button" data-car-move="right">→</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="top-button" type="button" onclick="scrollToTop()" aria-label="맨 위로 이동">↑</button>
+
+<footer>
+  <small>&copy; <span id="year"></span> 조영훈</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

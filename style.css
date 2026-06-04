@@ -1002,3 +1002,457 @@ button:disabled {
     align-self: flex-end;
   }
 }
+
+/* =============================================================
+   이벤트 프로그래밍: 스마트 피자 주문서 / 키보드 자동차
+   기존 밝은 배경 + 보라색 포인트 테마와 연결합니다.
+   ============================================================= */
+.event-order-section,
+.event-car-section {
+  display: flex;
+  justify-content: center;
+}
+
+.event-practice-card {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 45px rgba(124, 58, 237, .13);
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr);
+  gap: 1.2rem;
+  align-items: start;
+  margin-top: 1.4rem;
+}
+
+.menu-box {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1rem;
+  background: #fbfaff;
+}
+
+.menu-box legend {
+  padding: 0 .5rem;
+  color: var(--primary-dark);
+  font-weight: 900;
+}
+
+.pizza-menu-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: .8rem;
+  align-items: center;
+  padding: .9rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .06);
+}
+
+.pizza-menu-item + .pizza-menu-item {
+  margin-top: .75rem;
+}
+
+.menu-check-label {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  cursor: pointer;
+}
+
+.menu-check-label input,
+.pizza-menu-item input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--primary);
+}
+
+.menu-check-label span {
+  display: grid;
+  gap: .1rem;
+}
+
+.menu-check-label strong {
+  color: #3f2a75;
+}
+
+.menu-check-label small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.qty-label {
+  display: grid;
+  gap: .25rem;
+  color: var(--primary-dark);
+  font-weight: 800;
+  font-size: .9rem;
+}
+
+.qty-label input {
+  text-align: center;
+  padding: .55rem;
+  font-weight: 800;
+}
+
+.qty-label input:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+.order-field-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.order-field-grid label,
+.full-field,
+.coupon-row label,
+.total-input-label {
+  display: grid;
+  gap: .45rem;
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.full-field {
+  margin-top: 1rem;
+}
+
+.field-message {
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.field-message.error {
+  color: #dc2626;
+}
+
+.field-message.success {
+  color: #15803d;
+}
+
+.coupon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .8rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+.order-summary-card {
+  position: sticky;
+  top: 88px;
+  padding: 1rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #faf5ff, var(--primary-light));
+  border: 1px solid var(--line);
+}
+
+.order-summary-card h3 {
+  margin-top: 0;
+}
+
+.order-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: .8rem 0;
+  display: grid;
+  gap: .5rem;
+}
+
+.order-summary-list li {
+  padding: .65rem .75rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.order-price-lines {
+  display: grid;
+  gap: .45rem;
+  margin: .8rem 0 1rem;
+}
+
+.order-price-lines p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--muted);
+}
+
+.order-price-lines strong {
+  color: var(--primary-dark);
+}
+
+.order-price-lines .total-line {
+  padding-top: .55rem;
+  border-top: 1px dashed #c4b5fd;
+  color: var(--primary-dark);
+  font-size: 1.08rem;
+  font-weight: 900;
+}
+
+.total-input-label input {
+  text-align: right;
+  font-weight: 900;
+  color: var(--primary-dark);
+  background: #ffffff;
+}
+
+.order-buttons {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.order-result {
+  margin: .9rem 0 0;
+  padding: .8rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.order-result.success {
+  color: #15803d;
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.order-result.error {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.car-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .9rem;
+  align-items: center;
+  margin: 1.3rem 0 1rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: #fbfaff;
+  border: 1px solid var(--line);
+}
+
+.step-control {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .7rem;
+  align-items: center;
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.step-control input {
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.car-toolbar-buttons {
+  display: flex;
+  gap: .55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.car-stage-wrap {
+  border-radius: 22px;
+  padding: .75rem;
+  background: linear-gradient(135deg, #ede9fe, #ffffff);
+  border: 1px solid var(--line);
+}
+
+.car-stage {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(124, 58, 237, .08) 1px, transparent 1px),
+    linear-gradient(rgba(124, 58, 237, .08) 1px, transparent 1px),
+    #ffffff;
+  background-size: 32px 32px;
+  border: 3px solid var(--primary);
+  outline: none;
+}
+
+.car-stage:focus {
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.keyboard-car {
+  position: absolute;
+  z-index: 2;
+  left: 100px;
+  top: 100px;
+  width: 78px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), #c084fc);
+  border: 2px solid #3f2a75;
+  font-size: 1.9rem;
+  line-height: 1;
+  box-shadow: 0 12px 24px rgba(124, 58, 237, .2);
+  transition: left .08s linear, top .08s linear, transform .12s;
+  user-select: none;
+}
+
+.keyboard-car.bump {
+  animation: car-bump .18s ease;
+}
+
+@keyframes car-bump {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(.92); }
+}
+
+.trail-dot {
+  position: absolute;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: .35;
+  pointer-events: none;
+}
+
+.car-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.car-info-grid article {
+  padding: .9rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .07);
+}
+
+.car-info-grid h3 {
+  font-size: 1rem;
+}
+
+.car-info-grid p {
+  margin: 0;
+  color: var(--primary-dark);
+  font-weight: 850;
+}
+
+.car-message {
+  margin: 1rem 0;
+  padding: .9rem 1rem;
+  border-radius: 16px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 800;
+  text-align: center;
+}
+
+.car-message.warn {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.mobile-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: .55rem;
+  justify-content: center;
+}
+
+.mobile-pad button {
+  width: 56px;
+  height: 48px;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.mobile-pad [data-car-move="up"] { grid-area: up; }
+.mobile-pad [data-car-move="left"] { grid-area: left; }
+.mobile-pad [data-car-move="down"] { grid-area: down; }
+.mobile-pad [data-car-move="right"] { grid-area: right; }
+
+@media (max-width: 760px) {
+  .event-practice-card {
+    padding: 1.3rem;
+  }
+
+  .order-layout,
+  .order-field-grid,
+  .coupon-row,
+  .car-toolbar,
+  .car-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pizza-menu-item {
+    grid-template-columns: 1fr;
+  }
+
+  .order-summary-card {
+    position: static;
+  }
+
+  .car-toolbar-buttons {
+    justify-content: flex-start;
+  }
+
+  .car-stage {
+    height: 300px;
+  }
+}
+
+
+.order-minimum-note {
+  margin: .8rem 0 0;
+  padding: .75rem .9rem;
+  border-radius: 14px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: .92rem;
+  font-weight: 800;
+}
+
+/* =============================================================
+   키보드 자동차 방향키 애니메이션 / 동시 입력 보조 스타일
+   ============================================================= */
+.mobile-pad button.is-pressed {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  opacity: .72;
+  transform: translateY(3px) scale(.94);
+  box-shadow: inset 0 3px 8px rgba(91, 33, 182, .18);
+}
+
+.mobile-pad button.is-pressed:hover {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
